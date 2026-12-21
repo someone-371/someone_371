@@ -450,11 +450,10 @@ function showPage(id){
   if(!document.getElementById(id)) id = 'about';
   pages.forEach(p => p.classList.toggle('active', p.id === id));
   tabs.forEach(b => b.classList.toggle('active', b.dataset.page === id));
-  history.replaceState(null, '', '#' + id);
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 tabs.forEach(b => b.addEventListener('click', () => showPage(b.dataset.page)));
-showPage(location.hash.slice(1) || 'about');
+showPage('about');
 
 /* Enlaces que aún tienen el marcador PEGA-AQUI: se ven apagados y no abren nada */
 document.querySelectorAll('a[href*="PEGA-AQUI"]').forEach(a => {
