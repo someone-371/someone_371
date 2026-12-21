@@ -41,7 +41,7 @@
 -->
 
 <style>
-/* ===== DISEÑO (no hace falta tocar nada de aquí hacia abajo hasta </style>) ===== */
+/* ===== DISEÑO (no hace falta tocar nada de esta zona) ===== */
 :root{
   --bg:#07030e; --purple:#8b5cf6; --violet:#c4b5fd; --lilac:#e4dbf7;
   --card:rgba(24,10,42,.62); --line:rgba(139,92,246,.22); --line2:rgba(139,92,246,.45);
@@ -101,7 +101,7 @@ a.pending:hover{box-shadow:none;transform:none}
 .char{padding:0;overflow:hidden}
 .char-img{height:200px;background:linear-gradient(160deg,#2a1150,#0c0418) center/cover;display:flex;align-items:flex-end;padding:16px;position:relative}
 .char-img::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(7,3,14,.95))}
-.char-name{position:relative;z-index:1;font-family:var(--display);font-size:1.6rem;color:#fff}
+.card .char-name{position:relative;z-index:1;font-family:var(--display);font-size:1.6rem;letter-spacing:normal;text-transform:none;color:#fff;margin:0}
 .char-body{padding:18px 22px 22px}
 .char-tag{font-family:var(--label);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(196,181,253,.65);margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
