@@ -81,7 +81,39 @@ Cómo rellenarlas: puedes usar la misma frase en las dos. Por ejemplo: content="
 *{box-sizing:border-box;margin:0;padding:0}               /* Resetea márgenes y cajas en todo el documento */
 body{background:var(--bg);color:var(--silver);font-family:var(--body);font-size:1.12rem;line-height:1.55;min-height:100vh;overflow-x:hidden} /* --------------- Fondo general, color de texto y tipografía base ---------------- */
 body::before{content:"";position:fixed;inset:0;pointer-events:none; /*  ----------------------- Degradados de luz fijos sobre el fondo. ----------------------- */
-  background:radial-gradient(ellipse at 20% 0%,rgba(139,92,246,.16),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(163,48,92,.13),transparent 50%)}
+  background:radial-gradient(ellipse at 20% 0%,rgba(139,92,246,.16),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(163,48,92,.13),transparent 50%)} body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.6;animation:twinkle 7s ease-in-out infinite;   /* ESTRELLAS: puntitos fijos al fondo. Modificar pointer-events:none;opacity:.6; con números del 1 al 9*/
+  background-image:
+    radial-gradient(circle at 40px 70px,rgba(217,211,232,.9) 0,rgba(217,211,232,.9) 1px,transparent 1.7px),
+    radial-gradient(circle at 210px 30px,rgba(196,181,253,.8) 0,rgba(196,181,253,.8) 1.4px,transparent 2.1px),
+    radial-gradient(circle at 380px 140px,rgba(217,211,232,.7) 0,rgba(217,211,232,.7) 1px,transparent 1.7px),
+    radial-gradient(circle at 560px 60px,rgba(255,160,200,.9) 0,rgba(255,160,200,.9) 1.2px,transparent 1.9px),
+    radial-gradient(circle at 730px 110px,rgba(217,211,232,.7) 0,rgba(217,211,232,.7) 1px,transparent 1.7px),
+    radial-gradient(circle at 850px 40px,rgba(196,181,253,.8) 0,rgba(196,181,253,.8) 1.4px,transparent 2.1px),
+    radial-gradient(circle at 120px 260px,rgba(217,211,232,.7) 0,rgba(217,211,232,.7) 1.2px,transparent 1.9px),
+    radial-gradient(circle at 300px 330px,rgba(255,160,200,.9) 0,rgba(255,160,200,.9) 1px,transparent 1.7px),
+    radial-gradient(circle at 470px 250px,rgba(217,211,232,.7) 0,rgba(217,211,232,.7) 1.4px,transparent 2.1px),
+    radial-gradient(circle at 650px 300px,rgba(196,181,253,.8) 0,rgba(196,181,253,.8) 1px,transparent 1.7px),
+    radial-gradient(circle at 800px 380px,rgba(217,211,232,.7) 0,rgba(217,211,232,.7) 1.2px,transparent 1.9px),
+    radial-gradient(circle at 60px 470px,rgba(255,160,200,.8) 0,rgba(255,160,200,.8) 1px,transparent 1.7px),
+    radial-gradient(circle at 240px 560px,rgba(217,211,232,.9) 0,rgba(217,211,232,.9) 1.4px,transparent 2.1px),
+    radial-gradient(circle at 430px 500px,rgba(196,181,253,.7) 0,rgba(196,181,253,.7) 1px,transparent 1.7px),
+    radial-gradient(circle at 590px 620px,rgba(217,211,232,.8) 0,rgba(217,211,232,.8) 1.2px,transparent 1.9px),
+    radial-gradient(circle at 760px 540px,rgba(255,160,200,.9) 0,rgba(255,160,200,.9) 1px,transparent 1.7px),
+    radial-gradient(circle at 880px 690px,rgba(217,211,232,.7) 0,rgba(217,211,232,.7) 1.4px,transparent 2.1px),
+    radial-gradient(circle at 150px 690px,rgba(196,181,253,.8) 0,rgba(196,181,253,.8) 1px,transparent 1.7px),
+    radial-gradient(circle at 340px 720px,rgba(217,211,232,.7) 0,rgba(217,211,232,.7) 1.2px,transparent 1.9px);
+
+    /* ESTRELLAS son lo de encima: Menos estrellas: borra líneas enteras radial-gradient(...). Cuida que la última siga terminando en ; y las demás en ,*/
+    /* ESTRELLAS son lo de encima: Tamaño de una estrella: en cada línea, el 1px o 1.4px es su tamaño. Los números 40px 70px son su posición dentro del cuadro de 900×760 px, que se va repitiendo por toda la pantalla. */
+    /* ESTRELLAS son lo de encima: Que titilen (opcional): añade dentro de la regla animation:twinkle 7s ease-in-out infinite; y debajo pega @keyframes twinkle{0%,100%{opacity:.4}50%{opacity:.75}}. Haz ambas cosas, porque una sin la otra no funciona.*/
+
+
+
+  background-size:900px 760px}
+@keyframes twinkle{0%,100%{opacity:.4}50%{opacity:.75}}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}   /* La segunda línea hace que las estrellas se queden quietas si la persona tiene activada en su dispositivo la opción de "reducir movimiento" */
+
+
 a{color:var(--violet)} /*    -----------------------Color de los enlaces. ----------------------- */
 .web{position:fixed;top:0;left:0;width:min(60vw,300px);opacity:.35;pointer-events:none;fill:none;stroke:var(--violet);stroke-width:.6} /* -----------------Tamaño, posición y trazo de las telarañas de fondo. ----------------------- */
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round} /*     ------------- Tamaño y grosor de los iconos SVG. ----------------------- */
@@ -90,7 +122,7 @@ a{color:var(--violet)} /*    -----------------------Color de los enlaces. ------
 .nav{position:fixed;z-index:20;left:50%;bottom:14px;transform:translateX(-50%);display:flex;width:min(calc(100% - 20px),520px);padding:8px 6px 6px;
   background:rgba(12,5,24,.9);border:1px solid var(--line2);border-radius:16px;backdrop-filter:blur(14px)}
 .nav button{position:relative;flex:1;background:none;border:0;cursor:pointer;color:rgba(217,211,232,.5);font-family:var(--label);padding:6px 0;transition:.25s;display:flex;flex-direction:column;align-items:center;gap:2px}
-.nav button em{font-style:normal;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase}
+.nav button em{font-style:normal;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .nav button.active{color:#fff}
 .spider{position:absolute;top:-17px;left:0;width:18px;margin-left:-9px;pointer-events:none;transition:left .55s cubic-bezier(.6,-.2,.3,1.2)} /*                    ----------------------- Velocidad al cambiar de pestaña -----------------------  */
 
