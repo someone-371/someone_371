@@ -839,14 +839,20 @@ dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
 
 /* Franja "Fresh from the loom": se rellena sola con los últimos personajes de Characters */
 const NEW_COUNT = 4;       /* cuántos personajes salen en la franja. Cambia el 4 por el número que quieras */
+const MENAGERIE_OPEN = false;       /* cámbialo a true cuando quieras abrir Menagerie */
 const loom = document.getElementById('loom');
-[...document.querySelectorAll('.tarot')].slice(-NEW_COUNT).reverse().forEach(c => {
-  const p = document.createElement('span');
-  p.className = 'pill'; p.textContent = c.querySelector('.tname').textContent;
-  p.addEventListener('click', () => { showPage('characters'); setTimeout(() => openCard(c), 250); });
-  loom.appendChild(p);
-});
-if(!loom.querySelector('.pill')) loom.style.display = 'none';       /* si no hay personajes, oculta la franja */
+
+if(!MENAGERIE_OPEN){
+  if(loom) loom.style.display = 'none';
+}else{
+  [...document.querySelectorAll('.tarot')].slice(-NEW_COUNT).reverse().forEach(c => {
+    const p = document.createElement('span');
+    p.className = 'pill'; p.textContent = c.querySelector('.tname').textContent;
+    p.addEventListener('click', () => { showPage('characters'); setTimeout(() => openCard(c), 250); });
+    loom.appendChild(p);
+  });
+  if(!loom.querySelector('.pill')) loom.style.display = 'none';       /* si no hay personajes, oculta la franja */
+}
 
 pend(document);
 </script>     <!-- -- Cierre del script, del cuerpo y del documento. -- -->
