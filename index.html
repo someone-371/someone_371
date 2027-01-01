@@ -285,7 +285,9 @@ dialog::backdrop{background:rgba(3,1,8,.82)}
 <nav class="nav" aria-label="Main navigation"> 
   <div class="spider" id="spider" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="4.5" ry="5.5"/><circle cx="12" cy="7.5" r="2.5"/><path fill="none" d="M8 11L2 7M8 14L1 15M8 17L3 22M9 19L6 23M16 11l6-4M16 14l7 1M16 17l5 5M15 19l3 4"/></svg></div>
   <button type="button" data-page="about" class="active"><svg class="ic"><use href="#i-about"/></svg><em>The Weaver</em></button>
-  <button type="button" data-page="characters"><svg class="ic"><use href="#i-chars"/></svg><em>Menagerie</em></button>
+<button type="button" data-page="characters" disabled aria-disabled="true" title="Coming soon" style="display:none">
+  <svg class="ic"><use href="#i-chars"/></svg><em>Menagerie</em>
+</button>
   <button type="button" data-page="request"><svg class="ic"><use href="#i-req"/></svg><em>Summon</em></button>
   <button type="button" data-page="faq"><svg class="ic"><use href="#i-faq"/></svg><em>Whispers</em></button>
   <button type="button" data-page="commissions"><svg class="ic"><use href="#i-offer"/></svg><em>Offerings</em></button>
